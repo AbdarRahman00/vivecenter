@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #111827;
+  --color-ivory: #FAF7F2;
+  --color-beige: #D6C3AE;
+  --color-gold: #C8A97E;
+  --color-taupe: #8A7B6D;
+  --color-gold-light: #F3ECE2;
+  --color-gold-hover: #B59367;
+  
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-inter);
+  
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+:root {
+  --background: #FAF7F2;
+  --foreground: #111827;
+}
+
+/* Custom CSS Scrollbar and selections */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D6C3AE;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8A7B6D;
+}
+
+::selection {
+  background: #D6C3AE;
+  color: #111827;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Center luxury container wrapper */
+.luxury-container {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 768px) {
+  .luxury-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .luxury-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px border-white/20;
+}
+
+.glass-panel-dark {
+  background: rgba(17, 24, 39, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px border-white/5;
+}
+
+/* Premium Gold Text gradient */
+.gold-text-gradient {
+  background: linear-gradient(135deg, #C8A97E 0%, #D6C3AE 50%, #C8A97E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hover effects */
+.hover-gold-trigger:hover {
+  color: #C8A97E;
+  transition: color 0.3s ease;
+}
+
+/* Animated grid card transition */
+.luxury-card {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.luxury-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px -10px rgba(138, 123, 109, 0.2);
+}
